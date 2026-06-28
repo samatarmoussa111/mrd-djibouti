@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import Navbar from "@/components/layout/Navbar"
+import Footer from "@/components/layout/Footer"
 
 const notoSerifHeading = Noto_Serif({
   subsets: ["latin"],
@@ -40,6 +41,7 @@ export default function RootLayout({
           <TooltipProvider>
             <Navbar />
             <main>{children}</main>
+            <Footer />
           </TooltipProvider>
         </ThemeProvider>
       </body>
