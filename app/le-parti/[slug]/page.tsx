@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
+import { PersonJsonLd } from '@/components/layout/JsonLd'
 
 // Données provisoires — remplacées par Sanity en F20
 const dirigeants = [
@@ -108,6 +109,11 @@ export default async function ProfilDirigeantPage({
 
   return (
     <div className="py-12 px-4">
+      <PersonJsonLd
+        nom={dirigeant.nom}
+        role={dirigeant.role}
+        url={`https://www.mrd-djibouti.com/le-parti/${slug}`}
+      />
       <div className="container mx-auto max-w-3xl">
 
         <Link

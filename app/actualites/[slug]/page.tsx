@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, Calendar } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
+import { NewsArticleJsonLd } from '@/components/layout/JsonLd'
 
 // Données provisoires — remplacées par Sanity en F20
 const articles = [
@@ -136,6 +137,12 @@ export default async function ArticlePage({
 
   return (
     <div className="py-12 px-4">
+      <NewsArticleJsonLd
+        titre={article.titre}
+        date={article.date}
+        url={`https://www.mrd-djibouti.com/actualites/${slug}`}
+        description={article.contenu.split('\n\n')[0].slice(0, 160)}
+      />
       <div className="container mx-auto max-w-3xl">
 
         <Link
